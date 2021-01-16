@@ -38,7 +38,7 @@ To find IP addresses, location of history, other relevant info:
 * python3 motor_movement.py --config
 
 Check the status and recent history, make sure it makes sense relative to where you think you are:
-* python3 motor_movement.py --help
+* python3 motor_movement.py --status
 
 You may need to widen the terminal to see all the columns. It seems that when the source motor is zeroed, it writes 2 lines of output (maybe at the start and end of the move? will be investigated.)
 
@@ -62,30 +62,22 @@ The three main commands are:
 
 * Plan your movement: determine what commands need to be run for each motor
 * Raise the tophat and engage lift interlock
+* Zero all motors (skip this step at your own risk. There must be zero probability that you will end up at a position that runs the motor into the diving board or the posts)
+  * When you zero the source motor, verify that the source limit switch is tapped in GalilTools line 170
+  * For the rotary and linear motors, run the "status" command after zeroing to verify that the corresponding limit switch is ON
+* If you plan to move the rotary motor, center the linear motor
+* Generally, movements are then made in the order: rotary, linear, source
 
-python3 motor_movement.py --center source
-
-python3 motor_movement.py --zero source  
-
-verify limit switch is tapped (galiltools line 170).  
-
-this respects rule 1
-
-python3 motor_movement.py --move linear 20
-
-don't need to center first since we're not doing a scan
-
-python3 motor_movement.py --zero linear
-
-verify reverse limit switch is activated
-
-python3 motor_movement.py --center linear
-
-​this is new, respecting rule 2
-
-python3 motor_movement.py --move rotary -180
-
-​pressure didn't spike significantly (3.4e-8 mbar --> 3.6 e-8 mbar)
-
-python3 motor_movement.py --zero rotary
-
+Example movement session for going to the "long alpha" position (10 mm radius):
+* python3 motor_movement.py --status
+* python3 motor_movement.py --zero source  
+  * verify limit switch is tapped (galiltools line 170).  
+* python3 motor_movement.py --zero linear
+* python3 motor_movement.py --status
+  * verify linear and rotary limit switches are ON.
+* python3 motor_movement.py --center linear
+* if rotary limit switch was OFF when last checked:
+  * python3 motor_movement.py --zero rotary
+  * python3 motor_movement.py --status
+* python3 motor_movement.py --move linear 10
+* python3 motor_movement.py --center source
