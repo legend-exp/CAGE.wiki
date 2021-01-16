@@ -79,6 +79,10 @@ Here are the general instructions for making a move:
   * For the rotary and linear motors, run the "status" command after zeroing to verify that the corresponding limit switch is ON
 * If you plan to move the rotary motor, center the linear motor
 * Generally, movements are then made in the order: rotary, linear, source
+* Watch the slow controls and signals on the scope
+* When you are done moving the motors, turn off the Newmark motor controller
+* Lower the tophat
+* Re-engage the HV interlock if you will be letting it run for a while unsupervised.
 
 Example movement session for going to the "long alpha" position (10 mm radius):
 * python3 motor_movement.py --status
@@ -93,9 +97,3 @@ Example movement session for going to the "long alpha" position (10 mm radius):
   * python3 motor_movement.py --status
 * python3 motor_movement.py --move linear 10
 * python3 motor_movement.py --center source
-
-
-After
-
-- motor power off
-- HV interlock on
