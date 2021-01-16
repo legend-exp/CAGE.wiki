@@ -67,6 +67,7 @@ Here are the general instructions for making a move:
 * Plan your movement: determine what commands need to be run for each motor. Refer to the [CAGE drawings](https://github.com/legend-exp/CAGE/tree/master/drawings), especially [topview.pdf](https://github.com/legend-exp/CAGE/blob/master/drawings/topview.pdf)
 * Turn off the HV interlock if it is on ([see CAGE/controls](https://github.com/legend-exp/CAGE/tree/master/controls))
 * Raise the tophat and engage lift interlock
+* Double check that the lift interlock is being recognized by re-running "python3 motor_movement.py --status" and reading the last line
 * Zero all motors (skip this step at your own risk. There must be zero probability that you will end up at a position that runs the motor into the diving board or the posts)
   * When you zero the source motor, verify that the source limit switch is tapped in GalilTools line 170
   * For the rotary and linear motors, run the "status" command after zeroing to verify that the corresponding limit switch is ON
