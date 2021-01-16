@@ -26,7 +26,7 @@ Important things to remember to avoid accidents:
 2. Linear stage should always be centered before using the rotary motor. 
 3. Source motor should always be zeroed before rotating using the rotary motor. This is because the thumbscrews and detector posts holding the ring aren’t flush with the top of the ring and you can potentially run the collimator into them.
 
-### Motor movement software
+### Motor movement software and status check
 
 * open a terminal on mjcenp
 * cd /software/cage/motors
@@ -38,6 +38,11 @@ Check the status and recent history, make sure it makes sense relative to where 
 * python3 motor_movement.py --help
 
 You may need to widen the terminal to see all the columns. It seems that when the source motor is zeroed, it writes 2 lines of output (maybe at the start and end of the move? will be investigated.)
+
+Also open the GalilTools program (in dock, or find with spotlight)
+
+
+### Moving the motors
 
 python3 motor_movement.py --center source
 
