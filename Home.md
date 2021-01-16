@@ -1,7 +1,7 @@
 Welcome to the CAGE wiki!
 
 ## Biasing Steps
-1. verify HV interlock is off
+1. verify HV interlock is off ([see the README in CAGE/controls](https://github.com/legend-exp/CAGE/tree/master/controls))
 2. verify initial ramp speed is 2 V/s
 3. gui running, oscilloscope running
 
@@ -16,6 +16,8 @@ Change ramp on the cage pi with $ dragonfly set cage_hv_rup [2, 5] -b mjcenpa
 * open a terminal on mjcenp
 * cd /software/cage/gui
 * python cage_control.py
+
+For more info, [see the README in CAGE/controls](https://github.com/legend-exp/CAGE/tree/master/controls)
 
 ## Running the motors
 
@@ -60,7 +62,10 @@ The three main commands are:
   * linear: argument is in mm, where **positive values move away from the limit switch**
   * rotary: argument is in degrees, where **negative values move away from the limit switch**
 
+Here are the general instructions for making a move:
+
 * Plan your movement: determine what commands need to be run for each motor. Refer to the [CAGE drawings](https://github.com/legend-exp/CAGE/tree/master/drawings), especially [topview.pdf](https://github.com/legend-exp/CAGE/blob/master/drawings/topview.pdf)
+* Turn off the HV interlock if it is on ([see CAGE/controls](https://github.com/legend-exp/CAGE/tree/master/controls))
 * Raise the tophat and engage lift interlock
 * Zero all motors (skip this step at your own risk. There must be zero probability that you will end up at a position that runs the motor into the diving board or the posts)
   * When you zero the source motor, verify that the source limit switch is tapped in GalilTools line 170
@@ -81,3 +86,9 @@ Example movement session for going to the "long alpha" position (10 mm radius):
   * python3 motor_movement.py --status
 * python3 motor_movement.py --move linear 10
 * python3 motor_movement.py --center source
+
+
+After
+
+- motor power off
+- HV interlock on
