@@ -82,7 +82,9 @@ Here are the general instructions for making a move:
 * Watch the slow controls and signals on the scope
 * When you are done moving the motors, turn off the Newmark motor controller
 * Lower the tophat
-* Re-engage the HV interlock if you will be letting it run for a while unsupervised.
+* Re-engage the HV interlock if you will be letting it run for a while unsupervised
+* Take an offline run to verify that things look okay (threshold okay, waveforms are sharp, etc)
+* Start data taking
 
 Example movement session for going to the "long alpha" position (10 mm radius):
 * python3 motor_movement.py --status
