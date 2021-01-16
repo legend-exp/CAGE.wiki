@@ -66,7 +66,12 @@ Here are the general instructions for making a move:
 
 * Plan your movement: determine what commands need to be run for each motor. Refer to the [CAGE drawings](https://github.com/legend-exp/CAGE/tree/master/drawings), especially [topview.pdf](https://github.com/legend-exp/CAGE/blob/master/drawings/topview.pdf)
 * Turn off the HV interlock if it is on ([see CAGE/controls](https://github.com/legend-exp/CAGE/tree/master/controls))
-* Raise the tophat and engage lift interlock
+* Raise the tophat and engage lift interlock. If you are biased, please use the following more careful procedure:
+  * Pull up the slow controls gui so you can watch the pressure and baseline (and the temperatures)
+  * Disengage the latch that keeps the tophat pressed into the coldplate
+  * Barely lift the tophat off the coldplate using the crank and hold it there
+  * The pressure and baseline will spike. Wait until they start to level off.
+  * Continue lifting the tophat to its final position and move the safety stand into place so that the interlock button is engaged
 * Double check that the lift interlock is being recognized by re-running "python3 motor_movement.py --status" and reading the last line
 * Zero all motors (skip this step at your own risk. There must be zero probability that you will end up at a position that runs the motor into the diving board or the posts)
   * When you zero the source motor, verify that the source limit switch is tapped in GalilTools line 170
