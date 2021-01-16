@@ -28,8 +28,11 @@ Important things to remember to avoid accidents:
 
 ### Motor movement software and status check
 
-* open a terminal on mjcenp
+* Open a terminal on mjcenp
 * cd /software/cage/motors
+* Stop any current run
+* Power on the Newmark motor controller
+* Open the GalilTools program (in dock, or find with spotlight)
 
 To find IP addresses, location of history, other relevant info:
 * python3 motor_movement.py --config
@@ -39,10 +42,26 @@ Check the status and recent history, make sure it makes sense relative to where 
 
 You may need to widen the terminal to see all the columns. It seems that when the source motor is zeroed, it writes 2 lines of output (maybe at the start and end of the move? will be investigated.)
 
-Also open the GalilTools program (in dock, or find with spotlight)
-
-
 ### Moving the motors
+
+Motions are made via commands like:
+
+python3 motor_movement.py --[command] [motor_name] [args]
+
+The three main commands are:
+
+* zero: send motor to its limit switch
+* center: you need to have zeroed before you run this commmand! Just drives a motor forward by a pre-set amount
+  * source: rotate to normal incidence
+  * linear: center the collimator over the point contact
+  * rotary: no effect
+* move: move a motor by specified amount
+  * source: argument is in degrees, where **negative values move away from the limit switch**
+  * linear: argument is in mm, where **positive values move away from the limit switch**
+  * rotary: argument is in degrees, where **negative values move away from the limit switch**
+
+* Plan your movement: determine what commands need to be run for each motor
+* Raise the tophat and engage lift interlock
 
 python3 motor_movement.py --center source
 
