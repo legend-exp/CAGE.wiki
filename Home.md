@@ -65,7 +65,9 @@ The three main commands are:
 Here are the general instructions for making a move:
 
 * Plan your movement: determine what commands need to be run for each motor. Refer to the [CAGE drawings](https://github.com/legend-exp/CAGE/tree/master/drawings), especially [topview.pdf](https://github.com/legend-exp/CAGE/blob/master/drawings/topview.pdf)
+* Stop any current run
 * Turn off the HV interlock if it is on ([see CAGE/controls](https://github.com/legend-exp/CAGE/tree/master/controls))
+* Power on the Newmark motor controller, refresh GalilTools, and query the motor control status
 * Raise the tophat and engage lift interlock. If you are biased, please use the following more careful procedure:
   * Position the scope so that you can see the signal
   * Pull up the slow controls gui so you can watch the pressure and baseline (and the temperatures)
