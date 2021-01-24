@@ -31,7 +31,7 @@ Important things to remember to avoid accidents:
 ### Motor movement software and status check
 
 * Open a terminal on mjcenpa
-* cd /software/cage/motors
+* cd software/cage/motors
 * Stop any current run
 * Power on the Newmark motor controller
 * Open the GalilTools program (in dock, or find with spotlight)
