@@ -68,6 +68,7 @@ The three main commands are:
 * Stop any current run
 * Turn off the HV interlock if it is on ([see CAGE/controls](https://github.com/legend-exp/CAGE/tree/master/controls))
 * Power on the Newmark motor controller, refresh GalilTools, and query the motor control status
+* Bring the slow controls window to the front and make sure the pulses are fast on the scope
 * Raise the tophat and engage lift interlock. If you are biased, please use the following more careful procedure:
   * Position the scope so that you can see the signal
   * Pull up the slow controls gui so you can watch the pressure and baseline (and the temperatures)
@@ -84,6 +85,7 @@ The three main commands are:
 * Watch the slow controls and signals on the scope
 * When you are done moving the motors, turn off the Newmark motor controller
 * Lower the tophat
+* Make sure the pulses are still fast on the scope
 * Re-engage the HV interlock if you will be letting it run for a while unsupervised
 * Take an offline run to verify that things look okay (threshold okay, waveforms are sharp, etc)
 * Start data taking
