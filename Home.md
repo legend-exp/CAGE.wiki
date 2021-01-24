@@ -62,7 +62,7 @@ The three main commands are:
   * linear: argument is in mm, where **positive values move away from the limit switch**
   * rotary: argument is in degrees, where **negative values move away from the limit switch**
 
-Here are the general instructions for making a move:
+### General instructions for making a move
 
 * Plan your movement: determine what commands need to be run for each motor. Refer to the [CAGE drawings](https://github.com/legend-exp/CAGE/tree/master/drawings), especially [topview.pdf](https://github.com/legend-exp/CAGE/blob/master/drawings/topview.pdf)
 * Stop any current run
